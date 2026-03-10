@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proterock – Sustainable Fungal Protein</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Proterock is a sustainable fungal protein made from oyster mushrooms grown on upcycled substrates, supporting the circular economy." />
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --secondary: #8bc34a;
+      --bg: #f5f7f4;
+      --text: #222;
+      --accent: #ffb300;
+      --max-width: 1100px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d3b1a, #2e7d32);
+      color: #fff;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+    }
+
+    .nav a {
+      color: #e8f5e9;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      color: #e0f2f1;
+    }
+
+    .tagline {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #263238;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #ffa000;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-image {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-inner {
+      background: #f1f8e9;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      color: #1b5e20;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-image h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #558b2f;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-stat {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #33691e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: -2rem auto 3rem;
+      padding: 0 1.5rem 3rem;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+    }
+
+    section p {
+      margin-bottom: 0.8rem;
+      font-size: 0.98rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #607d8b;
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      padding: 1.1rem 1rem;
+      background: #fafafa;
+      font-size: 0.95rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: #37474f;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 0.4rem;
+    }
+
+    .list li {
+      margin-bottom: 0.35rem;
+      padding-left: 1.1rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-box {
+      border-radius: 8px;
+      background: #e8f5e9;
+      padding: 1rem 1.1rem;
+      font-size: 0.95rem;
+      border: 1px solid #c5e1a5;
+    }
+
+    .highlight-box strong {
+      color: #2e7d32;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #f1f8e9;
+      color: #33691e;
+      border: 1px solid #c5e1a5;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .contact-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #cfd8dc;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      justify-self: flex-start;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #607d8b;
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    footer a {
+      color: #33691e;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-image {
+        order: -1;
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        padding-bottom: 3rem;
+      }
+      main {
+        margin-top: -1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">PROTEROCK</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#circular">Circular Economy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="tagline">Sustainable fungal protein</div>
+        <h1>Proterock – Protein that grows with the planet, not against it.</h1>
+        <p>
+          Proterock is a next‑generation fungal protein made from oyster mushrooms grown on upcycled
+          agricultural substrates. High in quality protein, low in impact, and designed for a truly
+          circular food system.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary">Request samples</a>
+          <a href="#about" class="btn-secondary">Learn more</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-inner">
+          <div class="hero-badge">Oyster mushroom based</div>
+          <h2>Clean, versatile, and planet‑positive.</h2>
+          <p>
+            Proterock delivers a neutral taste, fibrous texture, and complete amino acid profile—
+            ideal for meat alternatives, snacks, and functional foods.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>Upcycled inputs</strong>
+              Uses revalorized agricultural by‑products as growth substrate.
+            </div>
+            <div class="hero-stat">
+              <strong>Lower footprint</strong>
+              Significantly reduced land and water use vs. conventional animal protein.
+            </div>
+            <div class="hero-stat">
+              <strong>High in protein</strong>
+              Naturally rich in protein and dietary fiber.
+            </div>
+            <div class="hero-stat">
+              <strong>Scalable</strong>
+              Modular production for food brands and ingredient partners.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="pill">About Proterock</div>
+      <h2>What is Proterock?</h2>
+      <p>
+        Proterock is a sustainable fungal protein ingredient derived from <strong>oyster mushrooms
+        (Pleurotus spp.)</strong>. We cultivate our mycelium and fruiting bodies on carefully
+        selected, revalorized substrates—agricultural side streams that would otherwise be
+        underused or discarded.
+      </p>
+      <p>
+        The result is a <strong>nutritious, functional, and clean‑label protein</strong> that can be
+        seamlessly integrated into a wide range of food applications, from plant‑based meats and
+        ready meals to snacks and hybrid products.
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h3>Key features</h3>
+          <ul class="list">
+            <li>Oyster mushroom–based fungal protein with a mild, neutral flavor.</li>
+            <li>Produced using upcycled, plant‑based substrates to minimize waste.</li>
+            <li>Supports circular economy models and local value chains.</li>
+            <li>Suitable for flexitarian, vegetarian, and vegan product lines.</li>
+            <li>Non‑GMO, clean‑label, and designed for transparent ingredient lists.</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <strong>From waste to value:</strong> Proterock turns low‑value agricultural residues into
+          high‑value nutrition. By using revalorized substrates, we help food producers reduce their
+          environmental footprint while unlocking new product opportunities.
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="pill">Benefits</div>
+      <h2>Why choose Proterock for your products?</h2>
+      <p>
+        Proterock is designed for food brands, manufacturers, and chefs who want to combine
+        <strong>performance, taste, and sustainability</strong> in a single ingredient.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Nutritional performance</h3>
+          <ul class="list">
+            <li>High‑quality protein with a balanced amino acid profile.</li>
+            <li>Source of dietary fiber and micronutrients.</li>
+            <li>Low in saturated fat and naturally cholesterol‑free.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Functional versatility</h3>
+          <ul class="list">
+            <li>Meaty, fibrous texture ideal for plant‑based meats.</li>
+            <li>Neutral taste that carries marinades and seasonings well.</li>
+            <li>Works in burgers, nuggets, fillings, sauces, and more.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Sustainability impact</h3>
+          <ul class="list">
+            <li>Uses revalorized substrates to reduce waste.</li>
+            <li>Lower land and water use than animal protein.</li>
+            <li>Supports circular, local, and regenerative food systems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge">Plant‑based</span>
+        <span class="badge">Upcycled substrates</span>
+        <span class="badge">Circular economy</span>
+        <span class="badge">Clean label</span>
+        <span class="badge">Scalable ingredient</span>
+      </div>
+    </section>
+
+    <section id="circular">
+      <div class="pill">Circular economy</div>
+      <h2>Built around circularity from day one</h2>
+      <p>
+        Proterock is more than just a protein—it is a <strong>circular ingredient concept</strong>.
+        By sourcing our substrates from agricultural side streams and local by‑products, we close
+        loops and create new value where there was previously waste.
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h3>How our circular model works</h3>
+          <ul class="list">
+            <li>Identify underused plant‑based residues and side streams.</li>
+            <li>Transform them into high‑quality growth substrates for oyster mushrooms.</li>
+            <li>Harvest fungal biomass and mushrooms as a protein‑rich ingredient.</li>
+            <li>Return remaining materials to the value chain (e.g., soil amendments).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Benefits for partners</h3>
+          <ul class="list">
+            <li>Reduce waste management costs and environmental impact.</li>
+            <li>Create new revenue streams from existing by‑products.</li>
+            <li>Strengthen sustainability storytelling and ESG performance.</li>
+            <li>Co‑develop circular products with a distinctive, science‑backed narrative.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="pill">Contact</div>
+      <h2>Let’s co‑create the next generation of sustainable foods</h2>
+      <p>
+        Whether you are developing a new plant‑based product line, looking for circular ingredient
+        solutions, or exploring partnerships around upcycled substrates, we would love to talk.
+      </p>
+
+      <form class="contact-form">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" name="name" placeholder="Your name" />
+        </div>
+        <div>
+          <label for="company">Company</label>
+          <input id="company" type="text" name="company" placeholder="Your company or organization" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="you@example.com" />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your project, needs, or ideas."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send message</button>
+      </form>
+      <p style="font-size:0.85rem; color:#78909c; margin-top:0.7rem;">
+        This is a demo form. Connect it to your preferred email or CRM service to receive inquiries.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Proterock. All rights reserved.
+    ·
+    <a href="#about">About</a>
+    ·
+    <a href="#contact">Contact</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
